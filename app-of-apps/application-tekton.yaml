@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lucas-maysun-problematic-sep17-new12-app-tekton
+  namespace: ai-rhdh
+  finalizers: ["resources-finalizer.argocd.argoproj.io"]
+spec:
+  project: default
+  source:
+    path: ./components/lucas-maysun-problematic-sep17-new12/overlays/tekton
+    repoURL: https://github.com/rhdh-JslYoon-org/lucas-maysun-problematic-sep17-new12-gitops.git
+    targetRevision: main
+  destination:
+    namespace: ai-rhdh
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    managedNamespaceMetadata:
+      labels:
+        argocd.argoproj.io/managed-by: ai-rhdh
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true

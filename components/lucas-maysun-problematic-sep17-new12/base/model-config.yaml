@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lucas-maysun-problematic-sep17-new12-model-config
+data:
+  MODEL_ENDPOINT: "http://lucas-maysun-problematic-sep17-new12-model-server:8001"

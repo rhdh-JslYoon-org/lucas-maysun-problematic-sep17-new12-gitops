@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+commonLabels:
+  rhtap/gitops: lucas-maysun-problematic-sep17-new12
+  janus-idp.io/tekton: lucas-maysun-problematic-sep17-new12
+  backstage.io/kubernetes-id: lucas-maysun-problematic-sep17-new12
+  backstage.io/kubernetes-namespace: ai-rhdh
+  app.kubernetes.io/part-of: lucas-maysun-problematic-sep17-new12
+resources:
+  - application-dev.yaml
+  - application-tekton.yaml
